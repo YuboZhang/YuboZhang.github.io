@@ -150,11 +150,6 @@
     <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a>
 
   </li>
-        <li class="menu-item menu-item-commonweal">
-
-    <a href="/404/" rel="section"><i class="fa fa-heartbeat fa-fw"></i>Commonweal 404</a>
-
-  </li>
   </ul>
 </nav>
 
@@ -198,7 +193,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/Tool/github-proxy/" class="post-title-link" itemprop="url">How to config github proxy with http/https/ssh</a>
+            <a href="/Tool/github-proxy/" class="post-title-link" itemprop="url">Configure a Git proxy for HTTP, HTTPS, and SSH</a>
         </h2>
 
         <div class="post-meta">
@@ -210,6 +205,13 @@
 
               <time title="Created: 2024-11-14 13:37:06" itemprop="dateCreated datePublished" datetime="2024-11-14T13:37:06+08:00">2024-11-14</time>
             </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">Edited on</span>
+                <time title="Modified: 2026-12-27 13:18:00" itemprop="dateModified" datetime="2026-12-27T13:18:00+08:00">2026-12-27</time>
+              </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
                 <i class="far fa-folder"></i>
@@ -231,20 +233,115 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <h2 id="config-proxy-for-http-https"><a href="#config-proxy-for-http-https" class="headerlink" title="config proxy for http&#x2F;https"></a>config proxy for http&#x2F;https</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git config --global http.proxy socks5://127.0.0.1:1080</span><br><span class="line">git config --global https.proxy socks5://127.0.0.1:1080</span><br></pre></td></tr></table></figure>
+          <p>The examples below assume a SOCKS5 proxy listening on <code>127.0.0.1:1080</code>. Replace the port if your setup differs.</p>
+<h2 id="HTTP-and-HTTPS"><a href="#HTTP-and-HTTPS" class="headerlink" title="HTTP and HTTPS"></a>HTTP and HTTPS</h2><p>Configure Git to use the proxy:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git config --global http.proxy socks5://127.0.0.1:1080</span><br><span class="line">git config --global https.proxy socks5://127.0.0.1:1080</span><br></pre></td></tr></table></figure>
 
-<p>or edit the file ~&#x2F;.gitconfig and add the following item</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">[http]</span><br><span class="line">      proxy = socks5://127.0.0.1:1080</span><br><span class="line">[https]</span><br><span class="line">      proxy = socks5://127.0.0.1:1080</span><br></pre></td></tr></table></figure>
+<p>Alternatively, add the settings to <code>~/.gitconfig</code>:</p>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[http]</span></span><br><span class="line">    <span class="attr">proxy</span> = socks5://<span class="number">127.0</span>.<span class="number">0.1</span>:<span class="number">1080</span></span><br><span class="line"><span class="section">[https]</span></span><br><span class="line">    <span class="attr">proxy</span> = socks5://<span class="number">127.0</span>.<span class="number">0.1</span>:<span class="number">1080</span></span><br></pre></td></tr></table></figure>
 
-<h2 id="config-proxy-for-ssh"><a href="#config-proxy-for-ssh" class="headerlink" title="config proxy for ssh"></a>config proxy for ssh</h2><h3 id="install-proxychains"><a href="#install-proxychains" class="headerlink" title="install proxychains"></a>install proxychains</h3><p>use the tool <code>proxychains</code>, run the following command to install in arch Linux based distributions (i.e. Manajaro).</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo pacman -S proxychains-ng</span><br></pre></td></tr></table></figure>
+<p>To remove the proxy later:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git config --global --<span class="built_in">unset</span> http.proxy</span><br><span class="line">git config --global --<span class="built_in">unset</span> https.proxy</span><br></pre></td></tr></table></figure>
 
-<h3 id="config-proxychains"><a href="#config-proxychains" class="headerlink" title="config proxychains"></a>config proxychains</h3><p>edit the file <code>/etc/proxychains.conf</code>, add a line in the <code>ProxyList</code> item</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">[ProxyList]</span><br><span class="line">socks5 127.0.0.1 1080</span><br></pre></td></tr></table></figure>
+<h2 id="SSH"><a href="#SSH" class="headerlink" title="SSH"></a>SSH</h2><p>Git over SSH does not read <code>http.proxy</code>. Use <code>proxychains</code> to route it through the same SOCKS5 proxy.</p>
+<h3 id="Install-proxychains"><a href="#Install-proxychains" class="headerlink" title="Install proxychains"></a>Install proxychains</h3><p>On Arch Linux or Manjaro:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> pacman -S proxychains-ng</span><br></pre></td></tr></table></figure>
 
-<h3 id="set-up-alias"><a href="#set-up-alias" class="headerlink" title="set up alias"></a>set up alias</h3><p>Open the file <code>~/.zshrc</code> (in manjaro) and add the following line:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">alias git=&quot;proxychains -q git&quot;</span><br></pre></td></tr></table></figure>
-<p>Now you can use git commands by ssh if a public ssh-key has been shared to your account on <code>Github.com</code>.</p>
+<h3 id="Configure-proxychains"><a href="#Configure-proxychains" class="headerlink" title="Configure proxychains"></a>Configure proxychains</h3><p>Add the proxy to the <code>ProxyList</code> section of <code>/etc/proxychains.conf</code>:</p>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[ProxyList]</span></span><br><span class="line">socks5 127.0.0.1 1080</span><br></pre></td></tr></table></figure>
+
+<h3 id="Wrap-Git-commands"><a href="#Wrap-Git-commands" class="headerlink" title="Wrap Git commands"></a>Wrap Git commands</h3><p>Add an alias to <code>~/.zshrc</code>:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">alias</span> git=<span class="string">&quot;proxychains -q git&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>Open a new terminal, then use Git over SSH as usual. This works once your SSH public key is registered on GitHub.</p>
+
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://yubozhang.github.io/android/Android-Biometric/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Zhang Yubo">
+      <meta itemprop="description" content="A personal blog focused on Rust, blockchain security, Android development, and embedded systems.">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Personal Page">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/android/Android-Biometric/" class="post-title-link" itemprop="url">Android Biometric Authentication: Keymaster, StrongBox & Gatekeeper</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">Posted on</span>
+
+              <time title="Created: 2022-08-07 20:31:30" itemprop="dateCreated datePublished" datetime="2022-08-07T20:31:30+08:00">2022-08-07</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">Edited on</span>
+                <time title="Modified: 2026-12-27 13:18:00" itemprop="dateModified" datetime="2026-12-27T13:18:00+08:00">2026-12-27</time>
+              </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-folder"></i>
+              </span>
+              <span class="post-meta-item-text">In</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/android/" itemprop="url" rel="index"><span itemprop="name">Android</span></a>
+                </span>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <p>Android splits biometric authentication and key management across several components. This note summarizes how the pieces fit together, based on <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/1904.05572.pdf">The Android Platform Security Model</a> and the <a target="_blank" rel="noopener" href="https://source.android.com/docs/security/features/authentication">Android authentication documentation</a>.</p>
+<h2 id="Authentication-flow"><a href="#Authentication-flow" class="headerlink" title="Authentication flow"></a>Authentication flow</h2><p>Authentication establishes trust between the user and the keystore. The diagrams below show how Gatekeeper, fingerprint authentication, and Keymaster interact.</p>
+<p><img src="/images/authentication-flow.png" alt="Android authentication flow across Gatekeeper, fingerprint, keystore, and Keymaster"></p>
+<p><img src="/images/DataFlowForFingerprintAuthentication.png" alt="Data flow for fingerprint authentication"></p>
+<h2 id="Keymaster"><a href="#Keymaster" class="headerlink" title="Keymaster"></a>Keymaster</h2><p><a target="_blank" rel="noopener" href="https://source.android.com/docs/security/features/keystore">Keymaster</a> implements Android Keystore in the TEE to protect key storage and cryptographic operations, even after a kernel compromise. Apps can request hardware-bound keys, keys that require user authentication (through Gatekeeper or Weaver), and attestation certificates that prove these properties to a remote party (<a target="_blank" rel="noopener" href="https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec"><code>KeyGenParameterSpec</code></a>).</p>
+<p><img src="/images/access-to-keymaster.png" alt="Client access to Keymaster through the kernel and TEE"></p>
+<p><strong>Why authentication binding matters:</strong> keeping a key in the TEE or a dedicated chip does not stop a compromised kernel from using it. An attacker who can reach the Keymaster interface can still use it as a signing oracle. Authentication-bound keys and user-presence checks make such operations require fresh user approval.</p>
+<h2 id="StrongBox"><a href="#StrongBox" class="headerlink" title="StrongBox"></a>StrongBox</h2><p>StrongBox, specified starting with Android 9, implements keystore operations in separate tamper-resistant hardware (TRH). This adds an isolation layer around key material, helping defend against cold-boot attacks and hardware flaws such as Spectre&#x2F;Meltdown, Rowhammer, and Clkscrew. The Pixel 3 was the first device with a dedicated StrongBox TRH (Titan M); other OEMs have since adopted similar secure elements.</p>
+<h2 id="Gatekeeper-and-Weaver"><a href="#Gatekeeper-and-Weaver" class="headerlink" title="Gatekeeper and Weaver"></a>Gatekeeper and Weaver</h2><p><a target="_blank" rel="noopener" href="https://source.android.com/docs/security/features/authentication/gatekeeper">Gatekeeper</a> verifies PIN, password, and pattern lock factors inside the TEE and notifies Keymaster after successful authentication. <strong>Weaver</strong> provides the same function in tamper-resistant hardware and communicates with StrongBox.</p>
+<h2 id="Further-reading"><a href="#Further-reading" class="headerlink" title="Further reading"></a>Further reading</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://segmentfault.com/a/1190000040140033">Android biometrics in practice (Chinese)</a></li>
+<li><a target="_blank" rel="noopener" href="https://segmentfault.com/a/1190000040175152">Integrating Android biometric authentication into an app (Chinese)</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/isaidamier/blogs.biometrics.cryptoBlog">Biometric crypto sample on GitHub</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/1904.05572.pdf">The Android Platform Security Model</a></li>
+</ul>
 
       
     </div>
@@ -278,7 +375,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/sbt/sbt-encoding-issue/" class="post-title-link" itemprop="url">SBT Chinese Encoding Issue on Windows</a>
+            <a href="/sbt/sbt-encoding-issue/" class="post-title-link" itemprop="url">sbt on Windows: fixing garbled Chinese output</a>
         </h2>
 
         <div class="post-meta">
@@ -295,7 +392,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">Edited on</span>
-                <time title="Modified: 2022-07-17 14:17:47" itemprop="dateModified" datetime="2022-07-17T14:17:47+08:00">2022-07-17</time>
+                <time title="Modified: 2026-12-27 13:18:00" itemprop="dateModified" datetime="2026-12-27T13:18:00+08:00">2026-12-27</time>
               </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
@@ -326,7 +423,22 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <h1 id="Issue-details"><a href="#Issue-details" class="headerlink" title="Issue details."></a>Issue details.</h1><p>Date in Chinese is not printed as expected. Log for sbt command running in powershell is  given below.</p>
+          <p>When running sbt in Windows PowerShell, Chinese date and time characters in the logs came out as mojibake.</p>
+<h2 id="Temporary-workaround"><a href="#Temporary-workaround" class="headerlink" title="Temporary workaround"></a>Temporary workaround</h2><p>Set the JVM and console encodings to UTF-8 in the current PowerShell session before starting sbt:</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$env:JAVA_TOOL_OPTIONS</span> = <span class="string">&quot;-Dfile.encoding=UTF-8&quot;</span></span><br><span class="line">chcp <span class="number">65001</span></span><br><span class="line">sbt <span class="string">&quot;testOnly gcd.GcdDecoupledTester&quot;</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="Permanent-fix"><a href="#Permanent-fix" class="headerlink" title="Permanent fix"></a>Permanent fix</h2><p>Enable UTF-8 for non-Unicode programs in Windows:</p>
+<ol>
+<li>Open <strong>Control Panel → Region → Administrative</strong>.</li>
+<li>Click <strong>Change system locale</strong>.</li>
+<li>Check <strong>Beta: Use Unicode UTF-8 for worldwide language support</strong>.</li>
+<li>Confirm and restart Windows.</li>
+</ol>
+<p><img src="/images/region.jpg" alt="Windows Region settings with the Beta UTF-8 option checked"></p>
+<h2 id="References"><a href="#References" class="headerlink" title="References"></a>References</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/sbt/sbt/issues/4322">sbt issue #4322: How to set UTF-8 on Windows</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.delftstack.com/howto/powershell/powershell-utf-8-encoding-chcp-65001/">UTF-8 encoding (CHCP 65001) in PowerShell</a></li>
+</ul>
 
       
     </div>
@@ -360,7 +472,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/rust/rust-embedded-cortex-m-quickstart/" class="post-title-link" itemprop="url">Rust-embedded Cortex-M-Quickstart</a>
+            <a href="/rust/rust-embedded-cortex-m-quickstart/" class="post-title-link" itemprop="url">Rust on Cortex-M: quickstart notes</a>
         </h2>
 
         <div class="post-meta">
@@ -372,6 +484,13 @@
 
               <time title="Created: 2020-09-03 19:35:45" itemprop="dateCreated datePublished" datetime="2020-09-03T19:35:45+08:00">2020-09-03</time>
             </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">Edited on</span>
+                <time title="Modified: 2026-12-27 13:18:00" itemprop="dateModified" datetime="2026-12-27T13:18:00+08:00">2026-12-27</time>
+              </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
                 <i class="far fa-folder"></i>
@@ -393,12 +512,11 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <h2 id="Introduction"><a href="#Introduction" class="headerlink" title="Introduction"></a>Introduction</h2><p>To run Rust programs in Cortex M core. Guide could be found <a target="_blank" rel="noopener" href="https://rust-embedded.github.io/book/intro/index.html">here</a>.</p>
-<h2 id="Git-repos"><a href="#Git-repos" class="headerlink" title="Git repos"></a>Git repos</h2><ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/rust-embedded/cortex-m-quickstart.git">cortex-m-quickstart</a></li>
-</ul>
-<h2 id="Dependencies"><a href="#Dependencies" class="headerlink" title="Dependencies"></a>Dependencies</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">cargo install cargo-binutils</span><br><span class="line">rustup component add llvm-tools-preview  <span class="comment">#lack of this tools will result in Failed to execute tool: readobj</span></span><br></pre></td></tr></table></figure>
-<p>Dependencies could be found <a target="_blank" rel="noopener" href="https://docs.rust-embedded.org/discovery/03-setup/index.html">here</a>.</p>
+          <p>Notes for running Rust programs on Cortex-M microcontrollers. The <a target="_blank" rel="noopener" href="https://docs.rust-embedded.org/book/intro/index.html">Embedded Rust Book</a> covers the workflow, and the <a target="_blank" rel="noopener" href="https://docs.rust-embedded.org/discovery-mb2/03-setup/">Discovery book setup chapter</a> covers toolchain installation.</p>
+<p>Start from the <a target="_blank" rel="noopener" href="https://github.com/rust-embedded/cortex-m-quickstart">cortex-m-quickstart</a> template, then install the binary utilities and LLVM tools:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">cargo install cargo-binutils</span><br><span class="line">rustup component add llvm-tools-preview</span><br></pre></td></tr></table></figure>
+
+<p><code>llvm-tools-preview</code> provides tools such as <code>readobj</code>. Without it, commands fail with <code>Failed to execute tool: readobj</code>.</p>
 
       
     </div>
@@ -432,7 +550,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/rust/Bulletproofs-Rust/" class="post-title-link" itemprop="url">Error on building Bulletproofs</a>
+            <a href="/rust/Bulletproofs-Rust/" class="post-title-link" itemprop="url">Fixing the Bulletproofs build error: cannot find -lgmp</a>
         </h2>
 
         <div class="post-meta">
@@ -449,7 +567,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">Edited on</span>
-                <time title="Modified: 2020-09-06 22:50:53" itemprop="dateModified" datetime="2020-09-06T22:50:53+08:00">2020-09-06</time>
+                <time title="Modified: 2026-12-27 13:18:00" itemprop="dateModified" datetime="2026-12-27T13:18:00+08:00">2026-12-27</time>
               </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
@@ -472,97 +590,13 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <h1 id="Download-the-code"><a href="#Download-the-code" class="headerlink" title="Download the code."></a>Download the code.</h1><p>Clone code from <a target="_blank" rel="noopener" href="https://github.com/ZenGo-X/bulletproofs.git">GitHub</a>.</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/ZenGo-X/bulletproofs.git</span><br></pre></td></tr></table></figure>
-<h1 id="Build-follow-the-README-md"><a href="#Build-follow-the-README-md" class="headerlink" title="Build follow the README.md"></a>Build follow the README.md</h1><h1 id="Error-found-as-below"><a href="#Error-found-as-below" class="headerlink" title="Error found as below."></a>Error found as below.</h1><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">$ cargo test --verbose</span><br><span class="line">       Compiling bulletproof v1.1.0</span><br><span class="line">    error: linking with `cc` failed: exit code: 1</span><br><span class="line">      |</span><br><span class="line">      = note: /usr/bin/ld: cannot find -lgmp    &lt;!-- The root cause --&gt;</span><br><span class="line">              collect2: error: ld returned 1 exit status</span><br><span class="line"></span><br><span class="line">    error: aborting due to previous error</span><br><span class="line">    error: could not compile `bulletproof`.</span><br></pre></td></tr></table></figure>
-<h1 id="Solution"><a href="#Solution" class="headerlink" title="Solution"></a>Solution</h1><p>The key issue is</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/usr/bin/ld: cannot find -lgmp</span><br></pre></td></tr></table></figure>
-<p>Then install libgmp-dev</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt install libgmp-dev</span><br></pre></td></tr></table></figure>
+          <p>Building <a target="_blank" rel="noopener" href="https://github.com/ZenGo-X/bulletproofs">ZenGo-X&#x2F;bulletproofs</a> on Linux failed at the linking step:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">error: linking with `cc` failed: exit code: 1</span><br><span class="line">  = note: /usr/bin/ld: cannot find -lgmp</span><br></pre></td></tr></table></figure>
 
-<h1 id="Done"><a href="#Done" class="headerlink" title="Done"></a>Done</h1><p>Everything works now.</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">$ cargo test --verbose</span><br><span class="line">    Finished test [unoptimized + debuginfo] target(s) in 8.11s</span><br><span class="line">     Running unittests...</span><br><span class="line"></span><br><span class="line">    running 39 tests</span><br><span class="line">    test proofs::inner_product::tests::make_ipp_1 ... ok</span><br><span class="line">    test proofs::inner_product::tests::make_ipp_1_fast_verify ... ok</span><br><span class="line">    test proofs::range_proof::tests::test_batch_1_range_proof_8 ... ok</span><br><span class="line">    test proofs::range_proof_wip::tests::test_batch_1_wip_range_proof_8 ... ok</span><br><span class="line">    test proofs::weighted_inner_product::tests::make_wip_1 ... ok</span><br><span class="line">    // ... all 39 tests passed ...</span><br><span class="line"></span><br><span class="line">    test result: ok. 39 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out</span><br></pre></td></tr></table></figure>
+<p>The crate links against GMP, but the development package was missing. On Debian or Ubuntu, install it and rerun the tests:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt install libgmp-dev</span><br><span class="line">cargo <span class="built_in">test</span> --verbose</span><br></pre></td></tr></table></figure>
 
-<h2 id="Open-Source-Resources"><a href="#Open-Source-Resources" class="headerlink" title="Open Source Resources"></a>Open Source Resources</h2><ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/ZenGo-X/bulletproofs.git">ZenGo-X&#x2F;bulletproofs</a> — the repo used in this article</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/dalek-cryptography/bulletproofs.git">dalek-cryptography&#x2F;bulletproofs</a> (branch <code>develop</code>, verified on 2020-09-05)</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/citahub/libsm.git">citahub&#x2F;libsm</a> — OSCCA SM2&#x2F;3&#x2F;4 implementation in Rust</li>
-</ul>
-
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
-    <link itemprop="mainEntityOfPage" href="https://yubozhang.github.io/tools/Hexo/Mathjax-example/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Zhang Yubo">
-      <meta itemprop="description" content="A personal blog focused on Rust, blockchain security, Android development, and embedded systems.">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Personal Page">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/tools/Hexo/Mathjax-example/" class="post-title-link" itemprop="url">Mathjax example</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">Posted on</span>
-
-              <time title="Created: 2020-08-30 14:55:50" itemprop="dateCreated datePublished" datetime="2020-08-30T14:55:50+08:00">2020-08-30</time>
-            </span>
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-folder"></i>
-              </span>
-              <span class="post-meta-item-text">In</span>
-                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/tools/" itemprop="url" rel="index"><span itemprop="name">Tools</span></a>
-                </span>
-                  , 
-                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/tools/Hexo/" itemprop="url" rel="index"><span itemprop="name">Hexo</span></a>
-                </span>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <h1 id="Mathjax-example"><a href="#Mathjax-example" class="headerlink" title="Mathjax example"></a>Mathjax example</h1><h2 id="Simple-equation"><a href="#Simple-equation" class="headerlink" title="Simple equation"></a>Simple equation</h2><p>$a_1 + b_2 &#x3D; c_3$</p>
-<p>$$<br>a_x^2 + b_y^3 &#x3D; c_z<br>$$</p>
-<h2 id="Equation-with-number"><a href="#Equation-with-number" class="headerlink" title="Equation with number"></a>Equation with number</h2><p>$$\begin{equation}\label{eq1}<br>e&#x3D;mc^2<br>\end{equation}$$</p>
-<p>use $\eqref{eq1}$ as a reference.</p>
-<p>For more infomation, please refer to <a target="_blank" rel="noopener" href="https://github.com/theme-next/hexo-theme-next/blob/master/docs/zh-CN/MATH.md">here</a></p>
+<p>Once <code>libgmp-dev</code> was installed, the build succeeded and all 39 tests passed.</p>
 
       
     </div>
@@ -651,13 +685,13 @@
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">7</span>
+        <span class="site-state-item-count">6</span>
         <span class="site-state-item-name">categories</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">11</span>
+        <span class="site-state-item-count">12</span>
         <span class="site-state-item-name">tags</span></a>
       </div>
   </nav>
@@ -763,59 +797,6 @@
   
 
   
-      
-
-<script>
-  if (typeof MathJax === 'undefined') {
-    window.MathJax = {
-      loader: {
-        source: {
-          '[tex]/amsCd': '[tex]/amscd',
-          '[tex]/AMScd': '[tex]/amscd'
-        }
-      },
-      tex: {
-        inlineMath: {'[+]': [['$', '$']]},
-        tags: 'ams'
-      },
-      options: {
-        renderActions: {
-          findScript: [10, doc => {
-            document.querySelectorAll('script[type^="math/tex"]').forEach(node => {
-              const display = !!node.type.match(/; *mode=display/);
-              const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display);
-              const text = document.createTextNode('');
-              node.parentNode.replaceChild(text, node);
-              math.start = {node: text, delim: '', n: 0};
-              math.end = {node: text, delim: '', n: 0};
-              doc.math.push(math);
-            });
-          }, '', false],
-          insertedScript: [200, () => {
-            document.querySelectorAll('mjx-container').forEach(node => {
-              let target = node.parentNode;
-              if (target.nodeName.toLowerCase() === 'li') {
-                target.parentNode.classList.add('has-jax');
-              }
-            });
-          }, '', false]
-        }
-      }
-    };
-    (function () {
-      var script = document.createElement('script');
-      script.src = '//cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';
-      script.defer = true;
-      document.head.appendChild(script);
-    })();
-  } else {
-    MathJax.startup.document.state(0);
-    MathJax.texReset();
-    MathJax.typeset();
-  }
-</script>
-
-    
 
   
 

@@ -20,15 +20,15 @@
     var CONFIG = {"hostname":"yubozhang.github.io","root":"/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="config proxy for http&#x2F;https12git config --global http.proxy socks5:&#x2F;&#x2F;127.0.0.1:1080git config --global https.proxy socks5:&#x2F;&#x2F;127.0.0.1:1080  or edit the file ~&#x2F;.gitconfig and add the followin">
+  <meta name="description" content="The examples below assume a SOCKS5 proxy listening on 127.0.0.1:1080. Replace the port if your setup differs. HTTP and HTTPSConfigure Git to use the proxy: 12git config --global http.proxy socks5:&#x2F;&#x2F;12">
 <meta property="og:type" content="article">
-<meta property="og:title" content="How to config github proxy with http&#x2F;https&#x2F;ssh">
+<meta property="og:title" content="Configure a Git proxy for HTTP, HTTPS, and SSH">
 <meta property="og:url" content="https://yubozhang.github.io/Tool/github-proxy/index.html">
 <meta property="og:site_name" content="Personal Page">
-<meta property="og:description" content="config proxy for http&#x2F;https12git config --global http.proxy socks5:&#x2F;&#x2F;127.0.0.1:1080git config --global https.proxy socks5:&#x2F;&#x2F;127.0.0.1:1080  or edit the file ~&#x2F;.gitconfig and add the followin">
+<meta property="og:description" content="The examples below assume a SOCKS5 proxy listening on 127.0.0.1:1080. Replace the port if your setup differs. HTTP and HTTPSConfigure Git to use the proxy: 12git config --global http.proxy socks5:&#x2F;&#x2F;12">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2024-11-14T05:37:06.000Z">
-<meta property="article:modified_time" content="2024-11-14T05:37:06.000Z">
+<meta property="article:modified_time" content="2026-12-27T05:18:00.000Z">
 <meta property="article:author" content="Zhang Yubo">
 <meta property="article:tag" content="Linux">
 <meta property="article:tag" content="github">
@@ -48,7 +48,7 @@
   };
 </script>
 
-  <title>How to config github proxy with http/https/ssh | Personal Page</title>
+  <title>Configure a Git proxy for HTTP, HTTPS, and SSH | Personal Page</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-175630298-1"></script>
     <script>
@@ -150,11 +150,6 @@
     <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a>
 
   </li>
-        <li class="menu-item menu-item-commonweal">
-
-    <a href="/404/" rel="section"><i class="fa fa-heartbeat fa-fw"></i>Commonweal 404</a>
-
-  </li>
   </ul>
 </nav>
 
@@ -198,7 +193,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          How to config github proxy with http/https/ssh
+          Configure a Git proxy for HTTP, HTTPS, and SSH
         </h1>
 
         <div class="post-meta">
@@ -210,6 +205,13 @@
 
               <time title="Created: 2024-11-14 13:37:06" itemprop="dateCreated datePublished" datetime="2024-11-14T13:37:06+08:00">2024-11-14</time>
             </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">Edited on</span>
+                <time title="Modified: 2026-12-27 13:18:00" itemprop="dateModified" datetime="2026-12-27T13:18:00+08:00">2026-12-27</time>
+              </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
                 <i class="far fa-folder"></i>
@@ -238,20 +240,27 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <h2 id="config-proxy-for-http-https"><a href="#config-proxy-for-http-https" class="headerlink" title="config proxy for http&#x2F;https"></a>config proxy for http&#x2F;https</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git config --global http.proxy socks5://127.0.0.1:1080</span><br><span class="line">git config --global https.proxy socks5://127.0.0.1:1080</span><br></pre></td></tr></table></figure>
+        <p>The examples below assume a SOCKS5 proxy listening on <code>127.0.0.1:1080</code>. Replace the port if your setup differs.</p>
+<h2 id="HTTP-and-HTTPS"><a href="#HTTP-and-HTTPS" class="headerlink" title="HTTP and HTTPS"></a>HTTP and HTTPS</h2><p>Configure Git to use the proxy:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git config --global http.proxy socks5://127.0.0.1:1080</span><br><span class="line">git config --global https.proxy socks5://127.0.0.1:1080</span><br></pre></td></tr></table></figure>
 
-<p>or edit the file ~&#x2F;.gitconfig and add the following item</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">[http]</span><br><span class="line">      proxy = socks5://127.0.0.1:1080</span><br><span class="line">[https]</span><br><span class="line">      proxy = socks5://127.0.0.1:1080</span><br></pre></td></tr></table></figure>
+<p>Alternatively, add the settings to <code>~/.gitconfig</code>:</p>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[http]</span></span><br><span class="line">    <span class="attr">proxy</span> = socks5://<span class="number">127.0</span>.<span class="number">0.1</span>:<span class="number">1080</span></span><br><span class="line"><span class="section">[https]</span></span><br><span class="line">    <span class="attr">proxy</span> = socks5://<span class="number">127.0</span>.<span class="number">0.1</span>:<span class="number">1080</span></span><br></pre></td></tr></table></figure>
 
-<h2 id="config-proxy-for-ssh"><a href="#config-proxy-for-ssh" class="headerlink" title="config proxy for ssh"></a>config proxy for ssh</h2><h3 id="install-proxychains"><a href="#install-proxychains" class="headerlink" title="install proxychains"></a>install proxychains</h3><p>use the tool <code>proxychains</code>, run the following command to install in arch Linux based distributions (i.e. Manajaro).</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo pacman -S proxychains-ng</span><br></pre></td></tr></table></figure>
+<p>To remove the proxy later:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git config --global --<span class="built_in">unset</span> http.proxy</span><br><span class="line">git config --global --<span class="built_in">unset</span> https.proxy</span><br></pre></td></tr></table></figure>
 
-<h3 id="config-proxychains"><a href="#config-proxychains" class="headerlink" title="config proxychains"></a>config proxychains</h3><p>edit the file <code>/etc/proxychains.conf</code>, add a line in the <code>ProxyList</code> item</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">[ProxyList]</span><br><span class="line">socks5 127.0.0.1 1080</span><br></pre></td></tr></table></figure>
+<h2 id="SSH"><a href="#SSH" class="headerlink" title="SSH"></a>SSH</h2><p>Git over SSH does not read <code>http.proxy</code>. Use <code>proxychains</code> to route it through the same SOCKS5 proxy.</p>
+<h3 id="Install-proxychains"><a href="#Install-proxychains" class="headerlink" title="Install proxychains"></a>Install proxychains</h3><p>On Arch Linux or Manjaro:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> pacman -S proxychains-ng</span><br></pre></td></tr></table></figure>
 
-<h3 id="set-up-alias"><a href="#set-up-alias" class="headerlink" title="set up alias"></a>set up alias</h3><p>Open the file <code>~/.zshrc</code> (in manjaro) and add the following line:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">alias git=&quot;proxychains -q git&quot;</span><br></pre></td></tr></table></figure>
-<p>Now you can use git commands by ssh if a public ssh-key has been shared to your account on <code>Github.com</code>.</p>
+<h3 id="Configure-proxychains"><a href="#Configure-proxychains" class="headerlink" title="Configure proxychains"></a>Configure proxychains</h3><p>Add the proxy to the <code>ProxyList</code> section of <code>/etc/proxychains.conf</code>:</p>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[ProxyList]</span></span><br><span class="line">socks5 127.0.0.1 1080</span><br></pre></td></tr></table></figure>
+
+<h3 id="Wrap-Git-commands"><a href="#Wrap-Git-commands" class="headerlink" title="Wrap Git commands"></a>Wrap Git commands</h3><p>Add an alias to <code>~/.zshrc</code>:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">alias</span> git=<span class="string">&quot;proxychains -q git&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>Open a new terminal, then use Git over SSH as usual. This works once your SSH public key is registered on GitHub.</p>
 
     </div>
 
@@ -272,8 +281,8 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/sbt/sbt-encoding-issue/" rel="prev" title="SBT Chinese Encoding Issue on Windows">
-      <i class="fa fa-chevron-left"></i> SBT Chinese Encoding Issue on Windows
+    <a href="/android/Android-Biometric/" rel="prev" title="Android Biometric Authentication: Keymaster, StrongBox & Gatekeeper">
+      <i class="fa fa-chevron-left"></i> Android Biometric Authentication: Keymaster, StrongBox & Gatekeeper
     </a></div>
       <div class="post-nav-item"></div>
     </div>
@@ -335,7 +344,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#config-proxy-for-http-https"><span class="nav-number">1.</span> <span class="nav-text">config proxy for http&#x2F;https</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#config-proxy-for-ssh"><span class="nav-number">2.</span> <span class="nav-text">config proxy for ssh</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#install-proxychains"><span class="nav-number">2.1.</span> <span class="nav-text">install proxychains</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#config-proxychains"><span class="nav-number">2.2.</span> <span class="nav-text">config proxychains</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#set-up-alias"><span class="nav-number">2.3.</span> <span class="nav-text">set up alias</span></a></li></ol></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#HTTP-and-HTTPS"><span class="nav-number">1.</span> <span class="nav-text">HTTP and HTTPS</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#SSH"><span class="nav-number">2.</span> <span class="nav-text">SSH</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Install-proxychains"><span class="nav-number">2.1.</span> <span class="nav-text">Install proxychains</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Configure-proxychains"><span class="nav-number">2.2.</span> <span class="nav-text">Configure proxychains</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Wrap-Git-commands"><span class="nav-number">2.3.</span> <span class="nav-text">Wrap Git commands</span></a></li></ol></li></ol></div>
       </div>
       <!--/noindex-->
 
@@ -356,13 +365,13 @@
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">7</span>
+        <span class="site-state-item-count">6</span>
         <span class="site-state-item-name">categories</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">11</span>
+        <span class="site-state-item-count">12</span>
         <span class="site-state-item-name">tags</span></a>
       </div>
   </nav>

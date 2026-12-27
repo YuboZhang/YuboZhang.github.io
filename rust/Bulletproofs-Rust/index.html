@@ -20,15 +20,15 @@
     var CONFIG = {"hostname":"yubozhang.github.io","root":"/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="Download the code.Clone code from GitHub. 1git clone https:&#x2F;&#x2F;github.com&#x2F;ZenGo-X&#x2F;bulletproofs.git Build follow the README.mdError found as below.123456789$ cargo test --verbose       Compiling bulletpr">
+  <meta name="description" content="Building ZenGo-X&#x2F;bulletproofs on Linux failed at the linking step: 12error: linking with &#96;cc&#96; failed: exit code: 1  &#x3D; note: &#x2F;usr&#x2F;bin&#x2F;ld: cannot find -lgmp  The crate links against GMP, but the de">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Error on building Bulletproofs">
+<meta property="og:title" content="Fixing the Bulletproofs build error: cannot find -lgmp">
 <meta property="og:url" content="https://yubozhang.github.io/rust/Bulletproofs-Rust/index.html">
 <meta property="og:site_name" content="Personal Page">
-<meta property="og:description" content="Download the code.Clone code from GitHub. 1git clone https:&#x2F;&#x2F;github.com&#x2F;ZenGo-X&#x2F;bulletproofs.git Build follow the README.mdError found as below.123456789$ cargo test --verbose       Compiling bulletpr">
+<meta property="og:description" content="Building ZenGo-X&#x2F;bulletproofs on Linux failed at the linking step: 12error: linking with &#96;cc&#96; failed: exit code: 1  &#x3D; note: &#x2F;usr&#x2F;bin&#x2F;ld: cannot find -lgmp  The crate links against GMP, but the de">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2020-09-02T15:31:23.000Z">
-<meta property="article:modified_time" content="2020-09-06T14:50:53.000Z">
+<meta property="article:modified_time" content="2026-12-27T05:18:00.000Z">
 <meta property="article:author" content="Zhang Yubo">
 <meta property="article:tag" content="Bulletproofs">
 <meta property="article:tag" content="Rust">
@@ -48,7 +48,7 @@
   };
 </script>
 
-  <title>Error on building Bulletproofs | Personal Page</title>
+  <title>Fixing the Bulletproofs build error: cannot find -lgmp | Personal Page</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-175630298-1"></script>
     <script>
@@ -150,11 +150,6 @@
     <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a>
 
   </li>
-        <li class="menu-item menu-item-commonweal">
-
-    <a href="/404/" rel="section"><i class="fa fa-heartbeat fa-fw"></i>Commonweal 404</a>
-
-  </li>
   </ul>
 </nav>
 
@@ -198,7 +193,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Error on building Bulletproofs
+          Fixing the Bulletproofs build error: cannot find -lgmp
         </h1>
 
         <div class="post-meta">
@@ -215,7 +210,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">Edited on</span>
-                <time title="Modified: 2020-09-06 22:50:53" itemprop="dateModified" datetime="2020-09-06T22:50:53+08:00">2020-09-06</time>
+                <time title="Modified: 2026-12-27 13:18:00" itemprop="dateModified" datetime="2026-12-27T13:18:00+08:00">2026-12-27</time>
               </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
@@ -245,22 +240,13 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <h1 id="Download-the-code"><a href="#Download-the-code" class="headerlink" title="Download the code."></a>Download the code.</h1><p>Clone code from <a target="_blank" rel="noopener" href="https://github.com/ZenGo-X/bulletproofs.git">GitHub</a>.</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/ZenGo-X/bulletproofs.git</span><br></pre></td></tr></table></figure>
-<h1 id="Build-follow-the-README-md"><a href="#Build-follow-the-README-md" class="headerlink" title="Build follow the README.md"></a>Build follow the README.md</h1><h1 id="Error-found-as-below"><a href="#Error-found-as-below" class="headerlink" title="Error found as below."></a>Error found as below.</h1><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">$ cargo test --verbose</span><br><span class="line">       Compiling bulletproof v1.1.0</span><br><span class="line">    error: linking with `cc` failed: exit code: 1</span><br><span class="line">      |</span><br><span class="line">      = note: /usr/bin/ld: cannot find -lgmp    &lt;!-- The root cause --&gt;</span><br><span class="line">              collect2: error: ld returned 1 exit status</span><br><span class="line"></span><br><span class="line">    error: aborting due to previous error</span><br><span class="line">    error: could not compile `bulletproof`.</span><br></pre></td></tr></table></figure>
-<h1 id="Solution"><a href="#Solution" class="headerlink" title="Solution"></a>Solution</h1><p>The key issue is</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/usr/bin/ld: cannot find -lgmp</span><br></pre></td></tr></table></figure>
-<p>Then install libgmp-dev</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt install libgmp-dev</span><br></pre></td></tr></table></figure>
+        <p>Building <a target="_blank" rel="noopener" href="https://github.com/ZenGo-X/bulletproofs">ZenGo-X&#x2F;bulletproofs</a> on Linux failed at the linking step:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">error: linking with `cc` failed: exit code: 1</span><br><span class="line">  = note: /usr/bin/ld: cannot find -lgmp</span><br></pre></td></tr></table></figure>
 
-<h1 id="Done"><a href="#Done" class="headerlink" title="Done"></a>Done</h1><p>Everything works now.</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">$ cargo test --verbose</span><br><span class="line">    Finished test [unoptimized + debuginfo] target(s) in 8.11s</span><br><span class="line">     Running unittests...</span><br><span class="line"></span><br><span class="line">    running 39 tests</span><br><span class="line">    test proofs::inner_product::tests::make_ipp_1 ... ok</span><br><span class="line">    test proofs::inner_product::tests::make_ipp_1_fast_verify ... ok</span><br><span class="line">    test proofs::range_proof::tests::test_batch_1_range_proof_8 ... ok</span><br><span class="line">    test proofs::range_proof_wip::tests::test_batch_1_wip_range_proof_8 ... ok</span><br><span class="line">    test proofs::weighted_inner_product::tests::make_wip_1 ... ok</span><br><span class="line">    // ... all 39 tests passed ...</span><br><span class="line"></span><br><span class="line">    test result: ok. 39 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out</span><br></pre></td></tr></table></figure>
+<p>The crate links against GMP, but the development package was missing. On Debian or Ubuntu, install it and rerun the tests:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt install libgmp-dev</span><br><span class="line">cargo <span class="built_in">test</span> --verbose</span><br></pre></td></tr></table></figure>
 
-<h2 id="Open-Source-Resources"><a href="#Open-Source-Resources" class="headerlink" title="Open Source Resources"></a>Open Source Resources</h2><ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/ZenGo-X/bulletproofs.git">ZenGo-X&#x2F;bulletproofs</a> — the repo used in this article</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/dalek-cryptography/bulletproofs.git">dalek-cryptography&#x2F;bulletproofs</a> (branch <code>develop</code>, verified on 2020-09-05)</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/citahub/libsm.git">citahub&#x2F;libsm</a> — OSCCA SM2&#x2F;3&#x2F;4 implementation in Rust</li>
-</ul>
+<p>Once <code>libgmp-dev</code> was installed, the build succeeded and all 39 tests passed.</p>
 
     </div>
 
@@ -270,8 +256,8 @@
 
       <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/Zero-Knowledge-Proof/" rel="tag"># Zero Knowledge Proof</a>
               <a href="/tags/Rust/" rel="tag"># Rust</a>
+              <a href="/tags/Zero-Knowledge-Proof/" rel="tag"># Zero Knowledge Proof</a>
               <a href="/tags/Bulletproofs/" rel="tag"># Bulletproofs</a>
           </div>
 
@@ -280,13 +266,10 @@
 
         
     <div class="post-nav">
+      <div class="post-nav-item"></div>
       <div class="post-nav-item">
-    <a href="/tools/Hexo/Mathjax-example/" rel="prev" title="Mathjax example">
-      <i class="fa fa-chevron-left"></i> Mathjax example
-    </a></div>
-      <div class="post-nav-item">
-    <a href="/rust/rust-embedded-cortex-m-quickstart/" rel="next" title="Rust-embedded Cortex-M-Quickstart">
-      Rust-embedded Cortex-M-Quickstart <i class="fa fa-chevron-right"></i>
+    <a href="/rust/rust-embedded-cortex-m-quickstart/" rel="next" title="Rust on Cortex-M: quickstart notes">
+      Rust on Cortex-M: quickstart notes <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -347,7 +330,6 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Download-the-code"><span class="nav-number">1.</span> <span class="nav-text">Download the code.</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Build-follow-the-README-md"><span class="nav-number">2.</span> <span class="nav-text">Build follow the README.md</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Error-found-as-below"><span class="nav-number">3.</span> <span class="nav-text">Error found as below.</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Solution"><span class="nav-number">4.</span> <span class="nav-text">Solution</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Done"><span class="nav-number">5.</span> <span class="nav-text">Done</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Open-Source-Resources"><span class="nav-number">5.1.</span> <span class="nav-text">Open Source Resources</span></a></li></ol></li></ol></div>
       </div>
       <!--/noindex-->
 
@@ -368,13 +350,13 @@
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">7</span>
+        <span class="site-state-item-count">6</span>
         <span class="site-state-item-name">categories</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">11</span>
+        <span class="site-state-item-count">12</span>
         <span class="site-state-item-name">tags</span></a>
       </div>
   </nav>

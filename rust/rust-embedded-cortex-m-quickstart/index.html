@@ -20,17 +20,17 @@
     var CONFIG = {"hostname":"yubozhang.github.io","root":"/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="IntroductionTo run Rust programs in Cortex M core. Guide could be found here. Git repos cortex-m-quickstart  Dependencies12cargo install cargo-binutilsrustup component add llvm-tools-preview  #lack of">
+  <meta name="description" content="Notes for running Rust programs on Cortex-M microcontrollers. The Embedded Rust Book covers the workflow, and the Discovery book setup chapter covers toolchain installation. Start from the cortex-m-qu">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Rust-embedded Cortex-M-Quickstart">
+<meta property="og:title" content="Rust on Cortex-M: quickstart notes">
 <meta property="og:url" content="https://yubozhang.github.io/rust/rust-embedded-cortex-m-quickstart/index.html">
 <meta property="og:site_name" content="Personal Page">
-<meta property="og:description" content="IntroductionTo run Rust programs in Cortex M core. Guide could be found here. Git repos cortex-m-quickstart  Dependencies12cargo install cargo-binutilsrustup component add llvm-tools-preview  #lack of">
+<meta property="og:description" content="Notes for running Rust programs on Cortex-M microcontrollers. The Embedded Rust Book covers the workflow, and the Discovery book setup chapter covers toolchain installation. Start from the cortex-m-qu">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2020-09-03T11:35:45.000Z">
-<meta property="article:modified_time" content="2020-09-03T11:35:45.000Z">
+<meta property="article:modified_time" content="2026-12-27T05:18:00.000Z">
 <meta property="article:author" content="Zhang Yubo">
-<meta property="article:tag" content="Cortex M">
+<meta property="article:tag" content="Cortex-M">
 <meta property="article:tag" content="Embedded">
 <meta property="article:tag" content="Rust">
 <meta name="twitter:card" content="summary">
@@ -48,7 +48,7 @@
   };
 </script>
 
-  <title>Rust-embedded Cortex-M-Quickstart | Personal Page</title>
+  <title>Rust on Cortex-M: quickstart notes | Personal Page</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-175630298-1"></script>
     <script>
@@ -150,11 +150,6 @@
     <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a>
 
   </li>
-        <li class="menu-item menu-item-commonweal">
-
-    <a href="/404/" rel="section"><i class="fa fa-heartbeat fa-fw"></i>Commonweal 404</a>
-
-  </li>
   </ul>
 </nav>
 
@@ -198,7 +193,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Rust-embedded Cortex-M-Quickstart
+          Rust on Cortex-M: quickstart notes
         </h1>
 
         <div class="post-meta">
@@ -210,6 +205,13 @@
 
               <time title="Created: 2020-09-03 19:35:45" itemprop="dateCreated datePublished" datetime="2020-09-03T19:35:45+08:00">2020-09-03</time>
             </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">Edited on</span>
+                <time title="Modified: 2026-12-27 13:18:00" itemprop="dateModified" datetime="2026-12-27T13:18:00+08:00">2026-12-27</time>
+              </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
                 <i class="far fa-folder"></i>
@@ -238,12 +240,11 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <h2 id="Introduction"><a href="#Introduction" class="headerlink" title="Introduction"></a>Introduction</h2><p>To run Rust programs in Cortex M core. Guide could be found <a target="_blank" rel="noopener" href="https://rust-embedded.github.io/book/intro/index.html">here</a>.</p>
-<h2 id="Git-repos"><a href="#Git-repos" class="headerlink" title="Git repos"></a>Git repos</h2><ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/rust-embedded/cortex-m-quickstart.git">cortex-m-quickstart</a></li>
-</ul>
-<h2 id="Dependencies"><a href="#Dependencies" class="headerlink" title="Dependencies"></a>Dependencies</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">cargo install cargo-binutils</span><br><span class="line">rustup component add llvm-tools-preview  <span class="comment">#lack of this tools will result in Failed to execute tool: readobj</span></span><br></pre></td></tr></table></figure>
-<p>Dependencies could be found <a target="_blank" rel="noopener" href="https://docs.rust-embedded.org/discovery/03-setup/index.html">here</a>.</p>
+        <p>Notes for running Rust programs on Cortex-M microcontrollers. The <a target="_blank" rel="noopener" href="https://docs.rust-embedded.org/book/intro/index.html">Embedded Rust Book</a> covers the workflow, and the <a target="_blank" rel="noopener" href="https://docs.rust-embedded.org/discovery-mb2/03-setup/">Discovery book setup chapter</a> covers toolchain installation.</p>
+<p>Start from the <a target="_blank" rel="noopener" href="https://github.com/rust-embedded/cortex-m-quickstart">cortex-m-quickstart</a> template, then install the binary utilities and LLVM tools:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">cargo install cargo-binutils</span><br><span class="line">rustup component add llvm-tools-preview</span><br></pre></td></tr></table></figure>
+
+<p><code>llvm-tools-preview</code> provides tools such as <code>readobj</code>. Without it, commands fail with <code>Failed to execute tool: readobj</code>.</p>
 
     </div>
 
@@ -253,8 +254,8 @@
 
       <footer class="post-footer">
           <div class="post-tags">
+              <a href="/tags/Cortex-M/" rel="tag"># Cortex-M</a>
               <a href="/tags/Rust/" rel="tag"># Rust</a>
-              <a href="/tags/Cortex-M/" rel="tag"># Cortex M</a>
               <a href="/tags/Embedded/" rel="tag"># Embedded</a>
           </div>
 
@@ -264,12 +265,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/rust/Bulletproofs-Rust/" rel="prev" title="Error on building Bulletproofs">
-      <i class="fa fa-chevron-left"></i> Error on building Bulletproofs
+    <a href="/rust/Bulletproofs-Rust/" rel="prev" title="Fixing the Bulletproofs build error: cannot find -lgmp">
+      <i class="fa fa-chevron-left"></i> Fixing the Bulletproofs build error: cannot find -lgmp
     </a></div>
       <div class="post-nav-item">
-    <a href="/sbt/sbt-encoding-issue/" rel="next" title="SBT Chinese Encoding Issue on Windows">
-      SBT Chinese Encoding Issue on Windows <i class="fa fa-chevron-right"></i>
+    <a href="/sbt/sbt-encoding-issue/" rel="next" title="sbt on Windows: fixing garbled Chinese output">
+      sbt on Windows: fixing garbled Chinese output <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -330,7 +331,6 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Introduction"><span class="nav-number">1.</span> <span class="nav-text">Introduction</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Git-repos"><span class="nav-number">2.</span> <span class="nav-text">Git repos</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Dependencies"><span class="nav-number">3.</span> <span class="nav-text">Dependencies</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 
@@ -351,13 +351,13 @@
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">7</span>
+        <span class="site-state-item-count">6</span>
         <span class="site-state-item-name">categories</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">11</span>
+        <span class="site-state-item-count">12</span>
         <span class="site-state-item-name">tags</span></a>
       </div>
   </nav>

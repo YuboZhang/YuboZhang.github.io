@@ -6,7 +6,7 @@ Source for [Yubo Zhang's personal blog](https://yubozhang.github.io/), built wit
 
 ## Local development
 
-Requires Node.js 20+ and npm.
+Requires Node.js 20.19+ and npm (CI uses Node.js 24).
 
 ```bash
 git clone --recurse-submodules https://github.com/YuboZhang/YuboZhang.github.io.git

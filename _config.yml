@@ -3,7 +3,7 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: Personal Page
+title: Yubo Zhang
 subtitle: 'Stay Hungry, Stay Foolish'
 description: 'A personal blog focused on Rust, blockchain security, Android development, and embedded systems.'
 keywords:
@@ -80,13 +80,6 @@ category_map:
   Rust: rust
   Embedded: embedded
   Tools: tools
-tag_map:
-  rust: rust
-  android: android
-  biometric: biometric
-  cryptography: cryptography
-  embedded: embedded
-  web: web
 
 # Metadata elements
 ## https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta
@@ -116,12 +109,3 @@ ignore:
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
 theme: next
-
-# Deployment
-## Docs: https://hexo.io/docs/one-command-deployment
-deploy:
-  type: git
-  repo: git@github.com:YuboZhang/YuboZhang.github.io.git
-  branch: gh-pages
-  message: 'Site updated: {{ now("YYYY-MM-DD HH:mm:ss") }}'
-

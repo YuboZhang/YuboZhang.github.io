@@ -32,6 +32,8 @@ npm run build
 
 The generated site is written to `public/`. Both `public/` and `db.json` are ignored build artifacts and should not be committed.
 
+`package.json` overrides `jsdom` and `htmlparser2` to releases with patched `parse5` and `domutils`, because the current versions of `hexo-renderer-marked` and `hexo-util` still pin vulnerable ranges. Revisit these overrides when the upstream packages update their dependencies.
+
 ## Deployment
 
 Pushing to `main` triggers the [GitHub Actions workflow](.github/workflows/githubpages.yml). It builds the site and publishes `public/` to the `gh-pages` branch. Do not edit `gh-pages` directly.

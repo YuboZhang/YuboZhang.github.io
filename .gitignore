@@ -8,3 +8,5 @@ public/
 .travis.yml.bak
 _config.yml.bak
 .vscode/
+.claude/
+*.stackdump

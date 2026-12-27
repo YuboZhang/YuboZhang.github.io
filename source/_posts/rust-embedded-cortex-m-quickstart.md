@@ -1,25 +1,23 @@
 ---
-title: Rust-embedded Cortex-M-Quickstart
+title: "Rust on Cortex-M: quickstart notes"
 date: 2020-09-03 19:35:45
-updated: 2020-09-03 19:35:45
+updated: 2026-12-27 13:18:00
 categories:
   - [Rust]
 tags:
-  - Cortex M
+  - Cortex-M
   - Rust
   - Embedded
 mathjax: false
 ---
 
-## Introduction
-To run Rust programs in Cortex M core. Guide could be found [here](https://rust-embedded.github.io/book/intro/index.html).
+Notes for running Rust programs on Cortex-M microcontrollers. The [Embedded Rust Book](https://docs.rust-embedded.org/book/intro/index.html) covers the workflow, and the [Discovery book setup chapter](https://docs.rust-embedded.org/discovery-mb2/03-setup/) covers toolchain installation.
 
-## Git repos
-- [cortex-m-quickstart](https://github.com/rust-embedded/cortex-m-quickstart.git)
+Start from the [cortex-m-quickstart](https://github.com/rust-embedded/cortex-m-quickstart) template, then install the binary utilities and LLVM tools:
 
-## Dependencies
-``` bash
+```bash
 cargo install cargo-binutils
-rustup component add llvm-tools-preview  #lack of this tools will result in Failed to execute tool: readobj
+rustup component add llvm-tools-preview
 ```
-Dependencies could be found [here](https://docs.rust-embedded.org/discovery/03-setup/index.html).
+
+`llvm-tools-preview` provides tools such as `readobj`. Without it, commands fail with `Failed to execute tool: readobj`.
